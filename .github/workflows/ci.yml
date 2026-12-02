@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+      - name: Lint PHP & check info.xml
+        run: |
+          find . -name '*.php' -print0 | xargs -0 -n1 php -l
+          python3 -c "import xml.etree.ElementTree as ET; ET.parse('appinfo/info.xml')"
+      - name: Run AddressValidator unit tests
+        run: php tests/Unit/AddressValidatorTest.php

@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
+    <id>allswap_address_validator</id>
+    <name>AllSwap Address Validator</name>
+    <summary>Pre-flight cryptocurrency wallet address, checksum, and memo validator.</summary>
+    <description><![CDATA[**AllSwap Address Validator** adds zero-telemetry, client- and server-side verification of cryptocurrency wallet addresses, cryptographic checksums, mandatory destination tags/memos, and lookalike address-poisoning patterns for forms, treasury workflows, and notes.
+
+- **12 Core Blockchain Families:** Supports `EVM`, `BTC`, `SOL`, `XRP`, `XLM`, `ATOM`, `TON`, `TRX`, `SUI`, `APT`, `HBAR`, and `EOS`.
+- **Deterministic Checksums:** Verifies Base58Check (`BTC`, `TRX`, `XRP`), Bech32/Bech32m (`BTC`, `ATOM`), and CRC16-XModem (`XLM` StrKey, `TON` friendly).
+- **Mandatory Tag Enforcement & Poisoning Guard:** Catches missing custodial tags (`XRP`, `XLM`, `ATOM`, `TON`, `HBAR`, `EOS`) and flags prefix/suffix lookalike substitutions against trusted addresses.
+- **Privacy-First:** Runs 100% locally on your Nextcloud instance without external API requests.]]></description>
+    <version>0.1.0</version>
+    <licence>agpl</licence>
+    <author mail="zhangglnuo@gmail.com" homepage="https://allswap.io">AllSwap Security Labs</author>
+    <namespace>AllswapAddressValidator</namespace>
+    <documentation>
+        <user>https://allswap.io/tools/address-validator</user>
+        <admin>https://allswap.io/docs</admin>
+        <developer>https://github.com/zhangglnuo-art/allswap_address_validator#readme</developer>
+    </documentation>
+    <category>security</category>
+    <category>tools</category>
+    <website>https://allswap.io/tools/address-validator</website>
+    <bugs>https://github.com/zhangglnuo-art/allswap_address_validator/issues</bugs>
+    <repository type="git">https://github.com/zhangglnuo-art/allswap_address_validator</repository>
+    <dependencies>
+        <nextcloud min-version="28" max-version="33" />
+    </dependencies>
+</info>
